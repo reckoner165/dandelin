@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@font-face {
+  font-family: 'DandelinDisplay';
+  src: url('/fonts/dandelin-display.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  -webkit-font-smoothing: antialiased;
+  background: hsla(46, 100%, 94%, 1);
+}
+
+/* ── Tweakpane light theme ───────────────────────────── */
+.tp-light {
+  --tp-base-background-color: hsla(46, 100%, 97%, 1);
+  --tp-base-shadow-color: hsla(102, 20%, 40%, 0.06);
+  --tp-blade-focused-box-shadow: 0 0 0 2px hsla(102, 59%, 55%, 0.45);
+  --tp-blade-value-width: 128px;
+  --tp-button-background-color: hsla(102, 59%, 76%, 1);
+  --tp-button-background-color-active: hsla(102, 59%, 60%, 1);
+  --tp-button-background-color-focus: hsla(102, 59%, 68%, 1);
+  --tp-button-background-color-hover: hsla(102, 59%, 68%, 1);
+  --tp-button-foreground-color: hsla(102, 40%, 12%, 1);
+  --tp-container-background-color: hsla(102, 30%, 93%, 0.55);
+  --tp-container-background-color-active: hsla(102, 30%, 88%, 0.8);
+  --tp-container-background-color-focus: hsla(102, 30%, 90%, 0.7);
+  --tp-container-background-color-hover: hsla(102, 30%, 91%, 0.65);
+  --tp-container-foreground-color: hsla(102, 30%, 18%, 0.9);
+  --tp-groove-foreground-color: hsla(102, 20%, 72%, 1);
+  --tp-input-background-color: hsla(46, 60%, 91%, 1);
+  --tp-input-background-color-active: hsla(46, 60%, 84%, 1);
+  --tp-input-background-color-focus: hsla(46, 60%, 87%, 1);
+  --tp-input-background-color-hover: hsla(46, 60%, 88%, 1);
+  --tp-input-foreground-color: hsla(0, 0%, 10%, 1);
+  --tp-label-foreground-color: hsla(102, 30%, 22%, 0.8);
+  --tp-monitor-background-color: hsla(0, 0%, 0%, 0.06);
+  --tp-monitor-foreground-color: hsla(0, 0%, 0%, 0.40);
+}
+
+/* Cascade IBM Plex Mono into all Tweakpane elements */
+.tp-light * {
+  font-family: 'IBM Plex Mono', monospace;
+}

@@ -1,0 +1,88 @@
+import { forwardRef, CSSProperties } from 'react'
+import type { TextureParams } from './App'
+import { toHex } from './App'
+
+interface Props {
+  params: TextureParams
+  image: string | null
+  width: number
+  height: number
+}
+
+const TexturePreview = forwardRef<HTMLDivElement, Props>(
+  ({ params, image, width, height }, ref) => {
+    const c1 = toHex(params.color1)
+    const c2 = toHex(params.color2)
+    const gradient = `repeating-conic-gradient(${c1} 0 ${params.percent1}%, ${c2} 0 ${params.percent2}%) ${params.centerX}% ${params.centerY}% / ${params.bgSize}px ${params.bgSize}px`
+    const blurInset = Math.max(50, Math.ceil(params.blur * 5))
+
+    return (
+      <div
+        ref={ref}
+        style={{
+          width,
+          height,
+          position: 'relative',
+          overflow: 'hidden',
+          flexShrink: 0,
+          border: '1px solid hsla(102, 20%, 68%, 0.3)',
+        }}
+      >
+        {/* Background image */}
+        {image && (
+          <img
+            src={image}
+            alt=""
+            crossOrigin="anonymous"
+            style={{
+              position: 'absolute',
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              display: 'block',
+            }}
+          />
+        )}
+
+        {/* Texture stack: outer overflow clip + optional blend mode */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            overflow: 'hidden',
+            opacity: image ? params.opacity : 1,
+            mixBlendMode: image
+              ? (params.blendMode as CSSProperties['mixBlendMode'])
+              : 'normal',
+          }}
+        >
+          {/*
+            Filter div extends beyond the clip boundary by blurInset px on each side.
+            The blur's soft edges land outside the parent overflow:hidden, giving
+            clean hard edges on the visible texture without bleed.
+          */}
+          <div
+            style={{
+              position: 'absolute',
+              inset: `-${blurInset}px`,
+              overflow: 'hidden',
+              filter: `blur(${params.blur}px) contrast(${params.contrast})`,
+            }}
+          >
+            {/* Conic gradient texture */}
+            <div
+              style={{
+                width: '100%',
+                height: '100%',
+                background: gradient,
+              }}
+            />
+          </div>
+        </div>
+      </div>
+    )
+  }
+)
+
+TexturePreview.displayName = 'TexturePreview'
+export default TexturePreview
