@@ -1,4 +1,5 @@
-import { forwardRef, CSSProperties } from 'react'
+import { forwardRef } from 'react'
+import type { CSSProperties } from 'react'
 import type { TextureParams } from './App'
 import { toHex } from './App'
 
