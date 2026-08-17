@@ -200,18 +200,12 @@ export default function App() {
   const previewH = image ? imageSize.height : 400
 
   return (
-    <div style={{ height: '100vh', background: 'hsla(46, 100%, 94%, 1)', overflow: 'hidden', display: 'flex' }}>
+    <div className="app-layout" style={{ background: 'hsla(46, 100%, 94%, 1)' }}>
 
       {/* ── Left: title pinned top, preview+actions centered ── */}
       <div
-        style={{
-          flex: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          padding: '20px 40px 24px 56px',
-          overflow: 'auto',
-          minWidth: 0,
-        }}
+        className="app-main"
+        style={{ padding: '20px 40px 24px 56px' }}
       >
         <span
           style={{
@@ -310,18 +304,7 @@ export default function App() {
       </div>
 
       {/* ── Right: Tweakpane panel — pinned to viewport right edge ── */}
-      <div
-        style={{
-          width: '360px',
-          flexShrink: 0,
-          borderLeft: '1px solid hsla(102, 25%, 72%, 0.35)',
-          background: 'hsla(46, 100%, 97%, 0.65)',
-          display: 'flex',
-          flexDirection: 'column',
-          overflow: 'hidden',
-          paddingTop: '20px',
-        }}
-      >
+      <div className="app-panel">
         <div
           ref={paneContainerRef}
           className="tp-light"
