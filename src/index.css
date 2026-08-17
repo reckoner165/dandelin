@@ -27,7 +27,7 @@ body {
 /* ── Tweakpane light theme ───────────────────────────── */
 .tp-light {
   --tp-base-background-color: hsla(46, 100%, 97%, 1);
-  --tp-base-shadow-color: hsla(102, 20%, 40%, 0.06);
+  --tp-base-shadow-color: hsla(0, 0%, 0%, 0);
   --tp-blade-focused-box-shadow: 0 0 0 2px hsla(102, 59%, 55%, 0.45);
   --tp-blade-value-width: 128px;
   --tp-button-background-color: hsla(102, 59%, 76%, 1);
@@ -54,4 +54,50 @@ body {
 /* Cascade IBM Plex Mono into all Tweakpane elements */
 .tp-light * {
   font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Extra vertical breathing room between panel rows */
+.tp-light .tp-brkv {
+  margin-bottom: 3px;
+}
+
+.tp-light .tp-fldv_c {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* ── Footer link ─────────────────────────────────────── */
+.footer-link {
+  transition: color 0.15s;
+}
+.footer-link:hover {
+  color: hsla(102, 40%, 22%, 1) !important;
+}
+
+/* ── Minimal scrollbars ──────────────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsla(102, 25%, 68%, 0.4) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsla(102, 25%, 65%, 0.4);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(102, 30%, 55%, 0.65);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
 }

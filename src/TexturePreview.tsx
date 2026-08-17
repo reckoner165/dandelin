@@ -13,7 +13,12 @@ const TexturePreview = forwardRef<HTMLDivElement, Props>(
   ({ params, image, width, height }, ref) => {
     const c1 = toHex(params.color1)
     const c2 = toHex(params.color2)
-    const gradient = `repeating-conic-gradient(${c1} 0 ${params.percent1}%, ${c2} 0 ${params.percent2}%) ${params.centerX}% ${params.centerY}% / ${params.bgSize}px ${params.bgSize}px`
+    const stops = `${c1} 0 ${params.percent1}%, ${c2} 0 ${params.percent2}%`
+    const sz = `${params.bgSize}px ${params.bgSize}px`
+    const conicLayer = `repeating-conic-gradient(${stops}) ${params.centerX}% ${params.centerY}% / ${sz}`
+    const gradient = params.phase > 0
+      ? `repeating-radial-gradient(${stops}) ${params.phase}% ${params.phase}% / ${sz}, ${conicLayer}`
+      : conicLayer
     const blurInset = Math.max(50, Math.ceil(params.blur * 5))
 
     return (
@@ -69,12 +74,13 @@ const TexturePreview = forwardRef<HTMLDivElement, Props>(
               filter: `blur(${params.blur}px) contrast(${params.contrast})`,
             }}
           >
-            {/* Conic gradient texture */}
+            {/* Conic gradient texture, with optional radial phaser layer */}
             <div
               style={{
                 width: '100%',
                 height: '100%',
                 background: gradient,
+                ...(params.phase > 0 ? { backgroundBlendMode: 'difference' } : {}),
               }}
             />
           </div>

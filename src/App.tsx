@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
+import { ArrowRightIcon } from '@radix-ui/react-icons'
 import { Pane } from 'tweakpane'
 import { toPng } from 'html-to-image'
 import TexturePreview from './TexturePreview'
@@ -16,6 +17,7 @@ export interface TextureParams {
   bgSize: number
   blur: number
   contrast: number
+  phase: number
   blendMode: string
   opacity: number
 }
@@ -38,6 +40,7 @@ const DEFAULT_PARAMS: TextureParams = {
   bgSize: 600,
   blur: 0,
   contrast: 1,
+  phase: 0,
   blendMode: 'normal',
   opacity: 0.8,
 }
@@ -99,8 +102,6 @@ export default function App() {
 
     const pane = new Pane({
       container: paneContainerRef.current,
-      title: 'Controls',
-      expanded: true,
     })
     paneRef.current = pane
 
@@ -113,6 +114,9 @@ export default function App() {
     gf.addBinding(p, 'centerX', { label: 'Position X (%)', min: 0, max: 100, step: 0.5 })
     gf.addBinding(p, 'centerY', { label: 'Position Y (%)', min: 0, max: 100, step: 0.5 })
     gf.addBinding(p, 'bgSize', { label: 'Size (px)', min: 300, max: 1200, step: 10 })
+
+    const pf = pane.addFolder({ title: 'Phaser', expanded: true })
+    pf.addBinding(p, 'phase', { label: 'Phase (%)', min: 0, max: 100, step: 1 })
 
     const ff = pane.addFolder({ title: 'Filter', expanded: true })
     ff.addBinding(p, 'blur', { label: 'Blur (px)', min: 0, max: 20, step: 0.1 })
@@ -196,85 +200,85 @@ export default function App() {
   const previewH = image ? imageSize.height : 400
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        height: '100vh',
-        background: 'hsla(46, 100%, 94%, 1)',
-        overflow: 'hidden',
-      }}
-    >
-      {/* ── Left: preview + actions ─────────────────────── */}
+    <div style={{ height: '100vh', background: 'hsla(46, 100%, 94%, 1)', overflow: 'hidden', display: 'flex' }}>
+
+      {/* ── Left: title pinned top, preview+actions centered ── */}
       <div
         style={{
           flex: 1,
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'flex-start',
-          justifyContent: 'center',
-          gap: 20,
-          padding: '28px 36px',
+          padding: '20px 40px 24px 56px',
           overflow: 'auto',
           minWidth: 0,
         }}
       >
-        {/* Title */}
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
-          <span
-            style={{
-              fontFamily: "'DandelinDisplay', 'IBM Plex Mono', monospace",
-              fontSize: '26px',
-              fontWeight: 'normal',
-              letterSpacing: '0.05em',
-              color: 'hsla(102, 40%, 18%, 1)',
-              lineHeight: 1,
-            }}
-          >
-            Dandelin
-          </span>
-          <span
-            style={{
-              fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: '10px',
-              color: 'hsla(102, 25%, 48%, 1)',
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-            }}
-          >
-            CSS Noise Texture
-          </span>
-        </div>
+        <span
+          style={{
+            fontFamily: "'DandelinDisplay', 'IBM Plex Mono', monospace",
+            fontSize: '24px',
+            fontWeight: 'normal',
+            letterSpacing: '0.05em',
+            color: 'hsla(102, 40%, 18%, 1)',
+            lineHeight: 1,
+            flexShrink: 0,
+            paddingBottom: 16,
+          }}
+        >
+          Dandelin
+        </span>
 
-        {/* Texture preview */}
-        <TexturePreview
-          ref={previewRef}
-          params={params}
-          image={image}
-          width={previewW}
-          height={previewH}
-        />
+        <div
+          style={{
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            justifyContent: 'center',
+            gap: 16,
+          }}
+        >
 
-        {/* Action buttons */}
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            style={{ display: 'none' }}
-            onChange={handleImageUpload}
+          <TexturePreview
+            ref={previewRef}
+            params={params}
+            image={image}
+            width={previewW}
+            height={previewH}
           />
-          <button
-            style={{
-              ...btn,
-              background: 'hsla(102, 59%, 76%, 1)',
-              color: 'hsla(102, 40%, 12%, 1)',
-              borderColor: 'hsla(102, 40%, 60%, 0.55)',
-            }}
-            onClick={() => fileInputRef.current?.click()}
-          >
-            {image ? 'Change Image' : 'Upload Image'}
-          </button>
-          {image && (
+
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              style={{ display: 'none' }}
+              onChange={handleImageUpload}
+            />
+            <button
+              style={{
+                ...btn,
+                background: 'hsla(102, 59%, 76%, 1)',
+                color: 'hsla(102, 40%, 12%, 1)',
+                borderColor: 'hsla(102, 40%, 60%, 0.55)',
+              }}
+              onClick={() => fileInputRef.current?.click()}
+            >
+              {image ? 'Change Image' : 'Upload Image'}
+            </button>
+            {image && (
+              <button
+                style={{
+                  ...btn,
+                  background: 'transparent',
+                  color: 'hsla(102, 25%, 38%, 1)',
+                  borderColor: 'hsla(102, 20%, 65%, 0.5)',
+                }}
+                onClick={handleRemoveImage}
+              >
+                Remove Image
+              </button>
+            )}
             <button
               style={{
                 ...btn,
@@ -282,55 +286,65 @@ export default function App() {
                 color: 'hsla(102, 25%, 38%, 1)',
                 borderColor: 'hsla(102, 20%, 65%, 0.5)',
               }}
-              onClick={handleRemoveImage}
+              onClick={() => setShowCSS(true)}
             >
-              Remove Image
+              {'</> Show CSS'}
             </button>
-          )}
-          <button
-            style={{
-              ...btn,
-              background: 'transparent',
-              color: 'hsla(102, 25%, 38%, 1)',
-              borderColor: 'hsla(102, 20%, 65%, 0.5)',
-            }}
-            onClick={() => setShowCSS(true)}
-          >
-            {'</> Show CSS'}
-          </button>
-          <button
-            style={{
-              ...btn,
-              background: 'hsla(102, 40%, 22%, 1)',
-              color: 'hsla(46, 100%, 96%, 1)',
-              borderColor: 'transparent',
-              opacity: isDownloading ? 0.55 : 1,
-              cursor: isDownloading ? 'not-allowed' : 'pointer',
-            }}
-            onClick={handleDownload}
-            disabled={isDownloading}
-          >
-            {isDownloading ? 'Exporting…' : '↓ Download PNG'}
-          </button>
+            <button
+              style={{
+                ...btn,
+                background: 'hsla(102, 40%, 22%, 1)',
+                color: 'hsla(46, 100%, 96%, 1)',
+                borderColor: 'transparent',
+                opacity: isDownloading ? 0.55 : 1,
+                cursor: isDownloading ? 'not-allowed' : 'pointer',
+              }}
+              onClick={handleDownload}
+              disabled={isDownloading}
+            >
+              {isDownloading ? 'Exporting…' : '↓ Download PNG'}
+            </button>
+          </div>
         </div>
+
       </div>
 
-      {/* ── Right: Tweakpane panel ───────────────────────── */}
+      {/* ── Right: Tweakpane panel — pinned to viewport right edge ── */}
       <div
         style={{
-          width: '300px',
+          width: '360px',
           flexShrink: 0,
           borderLeft: '1px solid hsla(102, 25%, 72%, 0.35)',
           background: 'hsla(46, 100%, 97%, 0.65)',
-          overflowY: 'auto',
-          overflowX: 'hidden',
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+          paddingTop: '20px',
         }}
       >
         <div
           ref={paneContainerRef}
           className="tp-light"
-          style={{ padding: '10px 0' }}
+          style={{ padding: '0 16px', flex: 1, overflowY: 'auto', overflowX: 'hidden' }}
         />
+        <a
+          href="https://www.acrosspolyethylene.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="footer-link"
+          style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: '10px',
+            color: 'hsla(102, 25%, 48%, 1)',
+            letterSpacing: '0.1em',
+            textTransform: 'uppercase',
+            textDecoration: 'none',
+            flexShrink: 0,
+            padding: '14px 16px 20px',
+          }}
+        >
+          Across Polyethylene <ArrowRightIcon width={9} height={9} style={{ display: 'inline', verticalAlign: 'middle' }} />
+        </a>
       </div>
 
       {showCSS && (

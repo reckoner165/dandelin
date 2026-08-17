@@ -87,7 +87,12 @@ export default function CSSModal({ params, image, onClose }: Props) {
   const blurInset = Math.max(50, Math.ceil(params.blur * 5))
   const c1 = toHex(params.color1)
   const c2 = toHex(params.color2)
-  const gradient = `repeating-conic-gradient(${c1} 0 ${params.percent1}%, ${c2} 0 ${params.percent2}%) ${params.centerX}% ${params.centerY}% / ${params.bgSize}px ${params.bgSize}px`
+  const stops = `${c1} 0 ${params.percent1}%, ${c2} 0 ${params.percent2}%`
+  const sz = `${params.bgSize}px ${params.bgSize}px`
+  const conicLayer = `repeating-conic-gradient(${stops}) ${params.centerX}% ${params.centerY}% / ${sz}`
+  const gradient = params.phase > 0
+    ? `repeating-radial-gradient(${stops}) ${params.phase}% ${params.phase}% / ${sz},\n    ${conicLayer}`
+    : conicLayer
 
   const wrapperCSS = `/* Outer container — set your own size */
 .texture-outer {
@@ -121,7 +126,7 @@ export default function CSSModal({ params, image, onClose }: Props) {
   const textureCSS = `.texture {
   width: 100%;
   height: 100%;
-  background: ${gradient};
+  background: ${gradient};${params.phase > 0 ? '\n  background-blend-mode: difference;' : ''}
 }`
 
   return (
