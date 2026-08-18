@@ -85,6 +85,8 @@ export default function App() {
   const previewRef = useRef<HTMLDivElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
+  const prevPercent1Ref = useRef<number>(DEFAULT_PARAMS.percent1)
+
   const [params, setParams] = useState<TextureParams>(structuredClone(DEFAULT_PARAMS))
   const [image, setImage] = useState<string | null>(null)
   const [imageSize, setImageSize] = useState({ width: 640, height: 400 })
@@ -109,7 +111,13 @@ export default function App() {
     gf.addBinding(p, 'color1', { label: 'Color 1', color: { alpha: true } })
     gf.addBinding(p, 'color2', { label: 'Color 2', color: { alpha: true } })
     gf.addBlade({ view: 'separator' })
-    gf.addBinding(p, 'percent1', { label: 'Stop 1 (%)', min: 0.00001, max: 0.1, step: 0.00001 })
+    const stop1Binding = gf.addBinding(p, 'percent1', { label: 'Stop 1 (%)', min: 0.00001, max: 0.1, step: 0.00001 })
+    stop1Binding.on('change', (ev) => {
+      const delta = ev.value - prevPercent1Ref.current
+      prevPercent1Ref.current = ev.value
+      p.percent2 = Math.min(0.1, Math.max(0.00001, p.percent2 + delta))
+      pane.refresh()
+    })
     gf.addBinding(p, 'percent2', { label: 'Stop 2 (%)', min: 0.00001, max: 0.1, step: 0.00001 })
     gf.addBinding(p, 'centerX', { label: 'Position X (%)', min: 0, max: 100, step: 0.5 })
     gf.addBinding(p, 'centerY', { label: 'Position Y (%)', min: 0, max: 100, step: 0.5 })
