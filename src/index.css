@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Iosevka+Charon:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
 
 @font-face {
   font-family: 'DandelinDisplay';
@@ -18,8 +18,9 @@ html, body, #root {
 }
 
 body {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'Iosevka Charon', monospace;
   font-size: 12px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   background: hsla(46, 100%, 94%, 1);
 }
@@ -29,7 +30,7 @@ body {
   --tp-base-background-color: hsla(46, 100%, 97%, 1);
   --tp-base-shadow-color: hsla(0, 0%, 0%, 0);
   --tp-blade-focused-box-shadow: 0 0 0 2px hsla(102, 59%, 55%, 0.45);
-  --tp-blade-value-width: 128px;
+  --tp-blade-value-width: 200px;
   --tp-button-background-color: hsla(102, 59%, 76%, 1);
   --tp-button-background-color-active: hsla(102, 59%, 60%, 1);
   --tp-button-background-color-focus: hsla(102, 59%, 68%, 1);
@@ -51,9 +52,11 @@ body {
   --tp-monitor-foreground-color: hsla(0, 0%, 0%, 0.40);
 }
 
-/* Cascade IBM Plex Mono into all Tweakpane elements */
+/* Cascade Iosevka Charon into all Tweakpane elements */
 .tp-light * {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'Iosevka Charon', monospace;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 /* Extra vertical breathing room between panel rows */
@@ -83,7 +86,7 @@ body {
 }
 
 .app-panel {
-  width: 360px;
+  width: 450px;
   flex-shrink: 0;
   border-left: 1px solid hsla(102, 25%, 72%, 0.35);
   border-top: none;

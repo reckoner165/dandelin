@@ -65,7 +65,7 @@ const BLEND_MODES: Record<string, string> = {
 }
 
 const btn: React.CSSProperties = {
-  fontFamily: "'IBM Plex Mono', monospace",
+  fontFamily: "'Iosevka Charon', monospace",
   fontSize: '11px',
   fontWeight: 500,
   padding: '7px 14px',
@@ -209,7 +209,7 @@ export default function App() {
       >
         <span
           style={{
-            fontFamily: "'DandelinDisplay', 'IBM Plex Mono', monospace",
+            fontFamily: "'DandelinDisplay', 'Iosevka Charon', monospace",
             fontSize: '24px',
             fontWeight: 'normal',
             letterSpacing: '0.05em',
@@ -316,7 +316,7 @@ export default function App() {
           rel="noopener noreferrer"
           className="footer-link"
           style={{
-            fontFamily: "'IBM Plex Mono', monospace",
+            fontFamily: "'Iosevka Charon', monospace",
             fontSize: '10px',
             color: 'hsla(102, 25%, 48%, 1)',
             letterSpacing: '0.1em',
